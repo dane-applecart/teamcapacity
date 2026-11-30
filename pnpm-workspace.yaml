@@ -1,0 +1,11 @@
+packages:
+  - .
+minimumReleaseAgeExclude:
+  - '@superblocksteam/library-shared@2.0.170'
+  - '@superblocksteam/library@2.0.170'
+  - '@superblocksteam/sdk-api@2.0.170'
+  - '@superblocksteam/shared@0.9617.8'
+  - '@superblocksteam/telemetry@2.0.170'
+overrides:
+  "esbuild": "^0.27.0"
+  "zod": "3.25.76"
