@@ -6,9 +6,9 @@ export type TeamMode = "scrum" | "kanban";
 
 export const TEAM_DIRECTORY = [
   // Scrum
-  { key: "connectors", label: "Connectors", projectKey: "CON", boardId: 91, mode: "scrum" },
+  { key: "connectors", label: "Connectors", projectKey: "CONN", boardId: 289, mode: "scrum" },
   { key: "ecologists", label: "Ecologists", projectKey: "ECO", boardId: 286, mode: "scrum" },
-  { key: "tractors", label: "Tractors", projectKey: "TRAC", boardId: 88, mode: "scrum" },
+  { key: "tractors", label: "Tractors", projectKey: "TRC", boardId: 290, mode: "scrum" },
   { key: "catalysts", label: "Catalysts", projectKey: "CATA", boardId: 284, mode: "scrum" },
   { key: "dmi", label: "DMI", projectKey: "DMI", boardId: 89, mode: "scrum" },
   { key: "archers", label: "Archers", projectKey: "ARC", boardId: 249, mode: "scrum" },
@@ -43,7 +43,9 @@ export const PREVIOUS_BOARD_IDS: Partial<Record<TeamKey, readonly number[]>> = {
   astronomers: [92],
   bulldozers: [94],
   catalysts: [86],
+  connectors: [91],
   "data-loom": [136],
   ecologists: [90],
+  tractors: [88],
 };
 export type TeamDef = (typeof TEAM_DIRECTORY)[number];

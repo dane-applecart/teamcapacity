@@ -14,7 +14,10 @@ export const TeamKeySchema = z.enum(
   TEAM_DIRECTORY.map((t) => t.key) as unknown as [TeamKey, ...TeamKey[]],
 );
 
-/** Every team runs on the same iteration schedule: this board's sprints. */
+/**
+ * Every team runs on the same iteration schedule: this board's sprints. This is the
+ * old Connectors team-managed board, kept because it holds the full sprint calendar.
+ */
 export const ITERATION_CALENDAR_BOARD_ID = 91;
 
 /** How many past iterations to include. Options live in lookback.ts. */
