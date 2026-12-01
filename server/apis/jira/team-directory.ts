@@ -1,0 +1,51 @@
+/**
+ * Every team in the team picker. This file is plain data with no imports so
+ * both the server APIs and the client picker can read it. To add a team, add a row.
+ */
+export type TeamMode = "scrum" | "kanban";
+
+export const TEAM_DIRECTORY = [
+  // Scrum
+  { key: "connectors", label: "Connectors", projectKey: "CONN", boardId: 289, mode: "scrum" },
+  { key: "ecologists", label: "Ecologists", projectKey: "ECO", boardId: 286, mode: "scrum" },
+  { key: "tractors", label: "Tractors", projectKey: "TRC", boardId: 290, mode: "scrum" },
+  { key: "catalysts", label: "Catalysts", projectKey: "CATA", boardId: 284, mode: "scrum" },
+  { key: "dmi", label: "DMI", projectKey: "DMI", boardId: 89, mode: "scrum" },
+  { key: "archers", label: "Archers", projectKey: "ARC", boardId: 249, mode: "scrum" },
+  { key: "astronomers", label: "Astronomers", projectKey: "AST", boardId: 282, mode: "scrum" },
+  { key: "data-loom", label: "Data Loom", projectKey: "DOOM", boardId: 285, mode: "scrum" },
+  { key: "dmn", label: "Decision-Maker Networks", projectKey: "DMN", boardId: 211, mode: "scrum" },
+  { key: "research-tools", label: "Research Tools", projectKey: "RT", boardId: 212, mode: "scrum" },
+  // Kanban
+  { key: "dmi-media", label: "DMI Media", projectKey: "MEDIA", boardId: 87, mode: "kanban" },
+  { key: "schrodingers-cat", label: "Schrödinger's Cat", projectKey: "SC", boardId: 93, mode: "kanban" },
+  { key: "ux-ui", label: "UX/UI", projectKey: "UXUI", boardId: 133, mode: "kanban" },
+  { key: "bulldozers", label: "Bulldozers", projectKey: "CLD", boardId: 287, mode: "kanban" },
+  { key: "orion", label: "Orion", projectKey: "OR", boardId: 85, mode: "kanban" },
+  { key: "eso", label: "Engineering Special Ops", projectKey: "ESO", boardId: 173, mode: "kanban" },
+  { key: "partnerships", label: "Partnerships", projectKey: "PAR", boardId: 213, mode: "kanban" },
+] as const satisfies readonly {
+  key: string;
+  label: string;
+  projectKey: string;
+  boardId: number;
+  mode: TeamMode;
+}[];
+
+export type TeamKey = (typeof TEAM_DIRECTORY)[number]["key"];
+
+/**
+ * Old team-managed boards, for teams moved to company-managed spaces. Sprints from
+ * before the move still belong to the old board, so they count as the team's own.
+ */
+export const PREVIOUS_BOARD_IDS: Partial<Record<TeamKey, readonly number[]>> = {
+  archers: [34],
+  astronomers: [92],
+  bulldozers: [94],
+  catalysts: [86],
+  connectors: [91],
+  "data-loom": [136],
+  ecologists: [90],
+  tractors: [88],
+};
+export type TeamDef = (typeof TEAM_DIRECTORY)[number];
