@@ -11,9 +11,6 @@ export const TEAM_DIRECTORY = [
   { key: "tractors", label: "Tractors", projectKey: "TRC", boardId: 290, mode: "scrum" },
   { key: "catalysts", label: "Catalysts", projectKey: "CATA", boardId: 284, mode: "scrum" },
   { key: "dmi", label: "DMI", projectKey: "IO", boardId: 291, mode: "scrum" },
-  { key: "archers", label: "Archers", projectKey: "ARC", boardId: 249, mode: "scrum" },
-  { key: "astronomers", label: "Astronomers", projectKey: "AST", boardId: 282, mode: "scrum" },
-  { key: "data-loom", label: "Data Loom", projectKey: "DOOM", boardId: 285, mode: "scrum" },
   { key: "dmn", label: "Decision-Maker Networks", projectKey: "DMN", boardId: 211, mode: "scrum" },
   { key: "research-tools", label: "Research Tools", projectKey: "RT", boardId: 212, mode: "scrum" },
   // Kanban
@@ -34,17 +31,22 @@ export const TEAM_DIRECTORY = [
 
 export type TeamKey = (typeof TEAM_DIRECTORY)[number]["key"];
 
+/*
+ * Hidden teams: these roll up into the Decision-Maker Networks superteam. To show
+ * one again, add its row back above and its old board to PREVIOUS_BOARD_IDS.
+ *   Archers     - projectKey ARC,  boardId 249, scrum, old board 34
+ *   Astronomers - projectKey AST,  boardId 282, scrum, old board 92
+ *   Data Loom   - projectKey DOOM, boardId 285, scrum, old board 136
+ */
+
 /**
  * Old team-managed boards, for teams moved to company-managed spaces. Sprints from
  * before the move still belong to the old board, so they count as the team's own.
  */
 export const PREVIOUS_BOARD_IDS: Partial<Record<TeamKey, readonly number[]>> = {
-  archers: [34],
-  astronomers: [92],
   bulldozers: [94],
   catalysts: [86],
   connectors: [91],
-  "data-loom": [136],
   dmi: [89],
   "dmi-media": [87],
   ecologists: [90],
