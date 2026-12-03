@@ -15,12 +15,14 @@ export const TEAM_DIRECTORY = [
   { key: "research-tools", label: "Research Tools", projectKey: "RT", boardId: 212, mode: "scrum" },
   // Kanban
   { key: "dmi-media", label: "DMI Media", projectKey: "DMED", boardId: 292, mode: "kanban" },
-  { key: "schrodingers-cat", label: "Schrödinger's Cat", projectKey: "SC", boardId: 93, mode: "kanban" },
-  { key: "ux-ui", label: "UX/UI", projectKey: "UXUI", boardId: 133, mode: "kanban" },
+  { key: "schrodingers-cat", label: "Schrödinger's Cat", projectKey: "SCHR", boardId: 298, mode: "kanban" },
+  { key: "ux-ui", label: "UX/UI", projectKey: "AUX", boardId: 299, mode: "kanban" },
   { key: "bulldozers", label: "Bulldozers", projectKey: "CLD", boardId: 287, mode: "kanban" },
-  { key: "orion", label: "Orion", projectKey: "OR", boardId: 85, mode: "kanban" },
+  { key: "orion", label: "Orion", projectKey: "ORION", boardId: 296, mode: "kanban" },
   { key: "eso", label: "Engineering Special Ops", projectKey: "ESO", boardId: 173, mode: "kanban" },
   { key: "partnerships", label: "Partnerships", projectKey: "PAR", boardId: 213, mode: "kanban" },
+  { key: "it", label: "IT", projectKey: "ITECH", boardId: 295, mode: "kanban" },
+  { key: "pmo", label: "PMO", projectKey: "OPS", boardId: 297, mode: "kanban" },
 ] as const satisfies readonly {
   key: string;
   label: string;
@@ -50,6 +52,9 @@ export const PREVIOUS_BOARD_IDS: Partial<Record<TeamKey, readonly number[]>> = {
   dmi: [89],
   "dmi-media": [87],
   ecologists: [90],
+  orion: [85],
+  "schrodingers-cat": [93],
   tractors: [88],
+  "ux-ui": [133],
 };
 export type TeamDef = (typeof TEAM_DIRECTORY)[number];
